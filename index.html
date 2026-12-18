@@ -1,1 +1,440 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HS Flow v1.0 — Segera Rilis oleh HS Project</title>
+
+  <!-- Ikon Tab Peramban -->
+  <link rel="icon" type="image/jpeg" href="./HsFlow.jpg" />
+  <link rel="apple-touch-icon" href="./HsFlow.jpg" />
+
+  <!-- Pratinjau saat tautan dibagikan ke WhatsApp / Media Sosial -->
+  <meta property="og:title" content="HS Flow v1.0 — Segera Rilis!" />
+  <meta property="og:description" content="Atur arus keuanganmu dengan tenang. Aplikasi pengatur keuangan tanpa internet, tanpa iklan, dan 100% penyimpanan lokal. Rilis Jumat, 18 Desember 2026 pukul 22.00 WIB." />
+  <meta property="og:image" content="https://username-kamu.github.io/hs-flow-release/HsFlow.jpg" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg-deep: #020b24;
+      --bg-mid: #05266b;
+      --bg-light: #0746a8;
+      --accent: #22d3ee;
+      --accent-blue: #0ea5e9;
+      --text: #f0f9ff;
+      --muted: #bae6fd;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(56, 189, 248, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 36px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(14, 165, 233, 0.22), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, var(--bg-light) 100%);
+      background-attachment: fixed;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      width: 100%;
+      padding: 28px 22px;
+      border-radius: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .logo {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 16px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0044cc;
+      box-shadow:
+        0 12px 30px rgba(0, 119, 255, 0.48),
+        0 0 0 1px rgba(56, 189, 248, 0.4);
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Perbesar ringan untuk memotong tepi hitam di luar logo */
+      transform: scale(1.36);
+      display: block;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+
+    .badge.live {
+      color: #dcfce7;
+      background: rgba(34, 197, 94, 0.22);
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .tagline {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .dev {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .meta-strip {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .meta-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(2, 11, 36, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .box {
+      padding: 13px 4px;
+      border-radius: 14px;
+      background: rgba(2, 11, 36, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .num {
+      font-size: 24px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .label {
+      margin-top: 6px;
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .release-info {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #020b24;
+      background: linear-gradient(135deg, #67e8f9, var(--accent-blue));
+      box-shadow: 0 10px 24px rgba(14, 165, 233, 0.35);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn.locked {
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(186, 230, 253, 0.2);
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .notes {
+      text-align: left;
+    }
+
+    .notes-lead {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .notes-intro {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .step {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+    }
+
+    .features strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .notes-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(56, 189, 248, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .notes-footer .dev-tag {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(186, 230, 253, 0.7);
+      padding-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Kartu Utama: Logo, Info Singkat & Hitung Mundur -->
+    <main class="card hero">
+      <div class="logo">
+        <img src="./HsFlow.jpg" alt="Logo HS Flow" />
+      </div>
+
+      <span id="statusBadge" class="badge">Segera Hadir • Versi 1.0</span>
+      <h1>HS Flow</h1>
+      <p class="tagline">Atur arus keuanganmu.</p>
+      <p class="dev">Pengembang: HS Project</p>
+
+      <div class="meta-strip" aria-label="Ringkasan aplikasi">
+        <span class="meta-pill">Versi 1.0</span>
+        <span class="meta-pill">Tanpa Internet</span>
+        <span class="meta-pill">Tanpa Iklan</span>
+      </div>
+
+      <div class="timer" aria-live="polite">
+        <div class="box"><div id="days" class="num">00</div><div class="label">Hari</div></div>
+        <div class="box"><div id="hours" class="num">00</div><div class="label">Jam</div></div>
+        <div class="box"><div id="minutes" class="num">00</div><div class="label">Menit</div></div>
+        <div class="box"><div id="seconds" class="num">00</div><div class="label">Detik</div></div>
+      </div>
+
+      <p id="releaseInfo" class="release-info">Jadwal rilis: Jumat, 18 Desember 2026 • 22.00 WIB</p>
+
+      <a id="downloadBtn" class="btn locked" href="#" aria-disabled="true">
+        Unduhan Terkunci Sampai Rilis
+      </a>
+    </main>
+
+    <!-- Kartu Catatan Rilis & Daftar Fitur -->
+    <section class="card notes" aria-label="Catatan rilis HS Flow versi 1.0">
+      <p class="notes-lead">Saatnya kelola arus kas pribadi dengan lebih terarah.</p>
+      <p id="notesIntro" class="notes-intro">
+        HS Flow versi 1.0 segera hadir sebagai aplikasi pengatur keuangan yang berjalan penuh tanpa koneksi internet. Dirancang dengan tampilan biru laut modern yang tenang untuk membantu menekan kebiasaan belanja impulsif.
+      </p>
+
+      <h2 class="section-title">Fitur Utama Versi 1.0</h2>
+
+      <ol class="features">
+        <li>
+          <span class="step">1</span>
+          <span><strong>Indikator Ketahanan Saldo:</strong> Menghitung otomatis perkiraan cukup tidaknya saldo harianmu hingga akhir siklus gajian.</span>
+        </li>
+        <li>
+          <span class="step">2</span>
+          <span><strong>Jatah Harian Sekali Ketuk:</strong> Cairkan anggaran harian cukup dalam satu klik dengan pemotongan saldo secara langsung.</span>
+        </li>
+        <li>
+          <span class="step">3</span>
+          <span><strong>Kantong Alokasi Fleksibel:</strong> Atur dan tambah kantong dana tanpa batas sesuai kebutuhan spesifikmu.</span>
+        </li>
+        <li>
+          <span class="step">4</span>
+          <span><strong>Kalkulator Cepat Bawaan:</strong> Hitung nominal langsung di dalam aplikasi lengkap dengan tombol pintas ribuan.</span>
+        </li>
+        <li>
+          <span class="step">5</span>
+          <span><strong>Catat Pengeluaran &amp; Riwayat Lengkap:</strong> Rekam transaksi mendadak beserta jejak waktu aktivitas yang rapi.</span>
+        </li>
+        <li>
+          <span class="step">6</span>
+          <span><strong>Pemantau Target Tabungan:</strong> Bilah progres persentase untuk memantau pencapaian tabunganmu secara visual.</span>
+        </li>
+        <li>
+          <span class="step">7</span>
+          <span><strong>100% Penyimpanan Lokal:</strong> Tanpa layanan awan dan tanpa pelacakan. Seluruh data tersimpan aman di dalam ponsel demi privasi penuh.</span>
+        </li>
+      </ol>
+
+      <div class="notes-footer">
+        <span id="deployNote">Nantikan peluncuran perdananya malam ini pukul 22.00 WIB.</span>
+        <span class="dev-tag">Pengembang: HS Project</span>
+      </div>
+    </section>
+
+    <footer>© 2026-2027 HS Project. Hak cipta dilindungi.</footer>
+  </div>
+
+  <script>
+    // Target rilis: Jumat, 18 Desember 2026 pukul 22.00 WIB (+07:00)
+    const RELEASE_DATE = new Date("2026-12-18T22:00:00+07:00").getTime();
+    // Ganti dengan tautan rilis GitHub Releases atau halaman Uptodown milikmu
+    const APK_URL = "https://github.com/username-kamu/hs-flow/releases/latest";
+
+    const els = {
+      days: document.getElementById("days"),
+      hours: document.getElementById("hours"),
+      minutes: document.getElementById("minutes"),
+      seconds: document.getElementById("seconds"),
+      badge: document.getElementById("statusBadge"),
+      info: document.getElementById("releaseInfo"),
+      btn: document.getElementById("downloadBtn"),
+      intro: document.getElementById("notesIntro"),
+      deploy: document.getElementById("deployNote"),
+    };
+
+    const pad = (n) => String(n).padStart(2, "0");
+    let timerId = null;
+
+    function updateCountdown() {
+      const distance = RELEASE_DATE - Date.now();
+
+      if (distance <= 0) {
+        if (timerId) clearInterval(timerId);
+        els.days.textContent = "00";
+        els.hours.textContent = "00";
+        els.minutes.textContent = "00";
+        els.seconds.textContent = "00";
+        els.badge.textContent = "Sudah Rilis • Versi 1.0";
+        els.badge.classList.add("live");
+        els.info.textContent = "Versi 1.0 sudah tersedia dan siap dipasang di ponselmu!";
+        els.intro.textContent = "HS Flow versi 1.0 kini resmi tersedia sebagai aplikasi pengatur keuangan yang berjalan penuh tanpa koneksi internet. Dirancang dengan tampilan biru laut modern yang tenang untuk membantu menekan kebiasaan belanja impulsif.";
+        els.deploy.textContent = "Peluncuran perdana versi 1.0 telah resmi dirilis.";
+        els.btn.textContent = "Unduh APK Sekarang";
+        els.btn.classList.remove("locked");
+        els.btn.setAttribute("href", APK_URL);
+        els.btn.removeAttribute("aria-disabled");
+        return;
+      }
+
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+      els.days.textContent = pad(d);
+      els.hours.textContent = pad(h);
+      els.minutes.textContent = pad(m);
+      els.seconds.textContent = pad(s);
+    }
+
+    timerId = setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
