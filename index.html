@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HS Flow v1.0 — Segera Rilis oleh HS Project</title>
+  <meta name="theme-color" content="#02091c" />
+  <title>HS Flow v1.0 — Segera Rilis oleh Hs Project</title>
 
   <!-- Ikon Tab Peramban -->
   <link rel="icon" type="image/jpeg" href="./Hsflow.jpg" />
   <link rel="apple-touch-icon" href="./Hsflow.jpg" />
 
   <!-- Pratinjau saat tautan dibagikan ke WhatsApp / Media Sosial -->
+  <!-- Ganti hs-flow-release bila nama repositori GitHub Pages berbeda -->
   <meta property="og:title" content="HS Flow v1.0 — Segera Rilis!" />
   <meta property="og:description" content="Atur arus keuanganmu dengan tenang. Aplikasi pengatur keuangan tanpa internet, tanpa iklan, dan 100% penyimpanan lokal." />
   <meta property="og:image" content="https://hsprojectv1-maker.github.io/hs-flow-release/Hsflow.jpg" />
@@ -39,18 +41,18 @@
       padding: 28px 16px 36px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
-      background: linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-light) 100%);
-      background-attachment: fixed;
+      background-color: var(--bg-deep);
       overflow-x: hidden;
     }
 
-    /* Lapisan cahaya cair di belakang kaca agar efek pembiasan terasa hidup */
+    /* Gradasi & lapisan cahaya cair di container fixed agar mulus di HP */
     .liquid-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      background: linear-gradient(155deg, var(--bg-deep) 0%, var(--bg-mid) 52%, var(--bg-light) 100%);
     }
 
     .orb {
@@ -123,6 +125,7 @@
     /* Kartu Liquid Glass */
     .card {
       position: relative;
+      isolation: isolate;
       width: 100%;
       padding: 28px 22px;
       border-radius: 30px;
@@ -214,7 +217,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      /* Perbesar ringan untuk memotong tepi hitam di luar logo */
+      /* Hapus baris transform ini jika tepi hitam luar logo sudah di-crop */
       transform: scale(1.36);
       display: block;
     }
@@ -300,6 +303,10 @@
       margin-bottom: 20px;
     }
 
+    .timer.hidden {
+      display: none;
+    }
+
     .box {
       position: relative;
       padding: 14px 4px;
@@ -339,7 +346,8 @@
 
     .release-info {
       display: none;
-      font-size: 12.5px;
+      font-size: 13px;
+      line-height: 1.5;
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -352,11 +360,11 @@
       position: relative;
       display: block;
       width: 100%;
-      padding: 14px 18px;
+      padding: 15px 18px;
       border-radius: 999px;
       overflow: hidden;
       text-decoration: none;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       color: #02112e;
       background: linear-gradient(
@@ -391,6 +399,24 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.42),
         0 6px 16px rgba(1, 6, 24, 0.2);
       pointer-events: none;
+    }
+
+    /* Penghitung unduhan asli dari GitHub Releases (tampil bila total > 0) */
+    .dl-count {
+      display: none;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #dcfce7;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(167, 243, 208, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .dl-count.show {
+      display: inline-block;
     }
 
     .notes {
@@ -469,29 +495,23 @@
       margin-top: 18px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.2);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
       font-size: 12.5px;
       color: var(--muted);
-    }
-
-    .notes-footer .dev-tag {
-      font-weight: 700;
-      color: var(--accent);
+      text-align: center;
     }
 
     footer {
       text-align: center;
       font-size: 11.5px;
-      color: rgba(214, 240, 255, 0.78);
+      line-height: 1.6;
+      color: rgba(214, 240, 255, 0.8);
       padding-top: 4px;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
     }
   </style>
 </head>
 <body>
-  <!-- Elemen cahaya latar untuk memunculkan efek Liquid Glass -->
+  <!-- Latar gradasi & elemen cahaya untuk efek Liquid Glass -->
   <div class="liquid-bg" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -499,7 +519,7 @@
   </div>
 
   <div class="wrap">
-    <!-- Kartu Utama: Logo, Info Singkat & Hitung Mundur -->
+    <!-- Kartu Utama: Logo, Hitung Mundur / Status Rilis & Tombol Unduh -->
     <main class="card hero">
       <div class="logo">
         <img src="./Hsflow.jpg" alt="Logo HS Flow" />
@@ -515,7 +535,7 @@
         <span class="meta-pill">Tanpa Iklan</span>
       </div>
 
-      <div class="timer" aria-live="polite">
+      <div id="timer" class="timer" aria-live="polite">
         <div class="box"><div id="days" class="num">00</div><div class="label">Hari</div></div>
         <div class="box"><div id="hours" class="num">00</div><div class="label">Jam</div></div>
         <div class="box"><div id="minutes" class="num">00</div><div class="label">Menit</div></div>
@@ -527,6 +547,8 @@
       <a id="downloadBtn" class="btn locked" href="#" aria-disabled="true">
         Unduhan Terkunci Sampai Rilis
       </a>
+
+      <p id="dlCount" class="dl-count" aria-live="polite"></p>
     </main>
 
     <!-- Kartu Catatan Rilis & Daftar Fitur -->
@@ -571,20 +593,23 @@
 
       <div class="notes-footer">
         <span id="deployNote">Nantikan peluncuran perdananya.</span>
-        <span class="dev-tag">Pengembang: HS Project</span>
       </div>
     </section>
 
-    <footer>© 2026-2027 HS Project. Hak cipta dilindungi.</footer>
+    <footer>Pengembang: Hs Project • © 2026-2027 Hs Project. Hak cipta dilindungi.</footer>
   </div>
 
   <script>
     // Target waktu hitung mundur: Sabtu, 19 Desember 2026 pukul 13.00 WIB (+07:00)
     const RELEASE_DATE = new Date("2026-12-19T13:00:00+07:00").getTime();
-    // Sesuaikan nama repositori atau ganti dengan tautan rilis Uptodown bila perlu
-    const APK_URL = "https://github.com/hsprojectv1-maker/hs-flow-release/releases/latest";
+
+    // Ubah GITHUB_REPO jika file APK dirilis di repositori lain (misal: "HsFlowapk")
+    const GITHUB_OWNER = "hsprojectv1-maker";
+    const GITHUB_REPO = "hs-flow-release";
+    const APK_URL = `https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`;
 
     const els = {
+      timer: document.getElementById("timer"),
       days: document.getElementById("days"),
       hours: document.getElementById("hours"),
       minutes: document.getElementById("minutes"),
@@ -592,22 +617,61 @@
       badge: document.getElementById("statusBadge"),
       info: document.getElementById("releaseInfo"),
       btn: document.getElementById("downloadBtn"),
+      dlCount: document.getElementById("dlCount"),
       intro: document.getElementById("notesIntro"),
       deploy: document.getElementById("deployNote"),
     };
 
     const pad = (n) => String(n).padStart(2, "0");
     let timerId = null;
+    let fetchedCount = false;
+
+    // Mengambil total unduhan asli file .apk dari GitHub Releases API
+    async function fetchRealDownloadCount() {
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases/latest`,
+          { headers: { Accept: "application/vnd.github+json" } }
+        );
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data.assets)) return;
+
+        const total = data.assets
+          .filter((a) => typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk"))
+          .reduce((sum, a) => sum + (Number(a.download_count) || 0), 0);
+
+        if (total > 0) {
+          els.dlCount.textContent = `Total ${total.toLocaleString("id-ID")} unduhan`;
+          els.dlCount.classList.add("show");
+        }
+      } catch (_) {
+        // Disembunyikan bila rilis belum dipublikasikan atau koneksi sedang terputus
+      }
+    }
+
+    // Perbarui jumlah unduhan asli setiap 5 menit saat tab sedang dibuka
+    function startLiveDownloadCount() {
+      if (fetchedCount) return;
+      fetchedCount = true;
+      fetchRealDownloadCount();
+      setInterval(() => {
+        if (document.visibilityState === "visible") {
+          fetchRealDownloadCount();
+        }
+      }, 300000);
+    }
 
     function updateCountdown() {
       const distance = RELEASE_DATE - Date.now();
 
       if (distance <= 0) {
-        if (timerId) clearInterval(timerId);
-        els.days.textContent = "00";
-        els.hours.textContent = "00";
-        els.minutes.textContent = "00";
-        els.seconds.textContent = "00";
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        document.title = "HS Flow v1.0 — Sudah Rilis oleh Hs Project";
+        els.timer.classList.add("hidden");
         els.badge.textContent = "Sudah Rilis • Versi 1.0";
         els.badge.classList.add("live");
         els.info.textContent = "Versi 1.0 sudah tersedia dan siap dipasang di ponselmu!";
@@ -618,6 +682,8 @@
         els.btn.classList.remove("locked");
         els.btn.setAttribute("href", APK_URL);
         els.btn.removeAttribute("aria-disabled");
+
+        startLiveDownloadCount();
         return;
       }
 
@@ -632,8 +698,10 @@
       els.seconds.textContent = pad(s);
     }
 
-    timerId = setInterval(updateCountdown, 1000);
     updateCountdown();
+    if (RELEASE_DATE > Date.now()) {
+      timerId = setInterval(updateCountdown, 1000);
+    }
   </script>
 </body>
 </html>
